@@ -12,6 +12,12 @@
 
 中斷和終止訊號被轉發給子程序。啟動器在刪除臨時配置之前等待子進程的關閉事件。 `OMNIROUTE_CHILD_SIGNAL_TIMEOUT_MS`控制強制終止之前的寬限期（預設5000毫秒）。
 
+`omniroute launch <tool>` （參見[LAUNCH.md](./LAUNCH.md) ）遵循相同的環境規則和訊號轉發，並添加：
+
+- **Gateway auto-start.**对于本地目标，当端口上没有网关应答时，启动器会在分离的收割者进程下启动绑定到`127.0.0.1`的`omniroute serve --headless --no-open` 。每个正在运行的启动都在`DATA_DIR/launch/leases/`中持有租约（每 15 秒检测一次，45 秒后或其进程消失时失效）。一旦在空闲宽限期内没有任何租约存在，收割机就会停止它启动的网关（`OMNIROUTE_LAUNCH_IDLE_GRACE_MS`，默认 10000 毫秒）。用戶啟動的網關已被使用但從未停止。 `--keep-gateway`或`omniroute gateway keep`将启动器网关变成普通网关； `--no-start`恢复旧的“fail-if-down”行为。仅探测远程目标。
+- **啟動會議。** Every launch mints a short-lived `olx_` session token from the parent credential (`POST /api/launch/sessions`), heartbeats it while the tool runs, reads the usage summary and revokes it after the tool exits. The token is strict sub narrower catalog, a shorter life, and it is not a dashboard credential.該工具接收會話令牌，而不是父憑證，並且除非給予`--tag` ，否則請求將被標記為`launch:<tool>:<sessionId>` 。沒有會話API網關會因`GatewayTooOld`失敗，而不是回退到無範圍啟動。
+- **每次啟動配置。**工具設定檔寫入私有暫存目錄（模式 0700，前綴`omnirouter-`）並在子程序退出後刪除。啟動器的`SIGKILL`會留下目錄；一旦此類目錄超過一天， `omniroute launch --cleanup`就會將其刪除。
+
 ## Gemini持久設置
 
 ```bash

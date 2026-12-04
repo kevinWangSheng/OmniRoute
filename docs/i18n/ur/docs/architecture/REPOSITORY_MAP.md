@@ -4,9 +4,9 @@
 
 ---
 
-> **کیا رہتا ہے جہاں: ہر ٹریک شدہ ٹاپ لیول ڈائرکٹری اور روٹ فائل، ایک لائن کے مقصد کے ساتھ۔** آخری اپ ڈیٹ: 13-11-2026 (OmniRoute v3.8.54)
+> **کیا رہتا ہے جہاں: ہر ٹریک شدہ ٹاپ لیول ڈائرکٹری اور روٹ فائل، ایک لائن کے مقصد کے ساتھ۔**
 >
-> کوڈبیس کے ارد گرد اپنا راستہ تلاش کرنے کے لیے اس نقشے کا استعمال کریں، پھر سرشار دستاویزات کے لنکس پر عمل کریں۔ فائل کی گنتی اوپر کی تاریخ پر `git ls-files` سے ناپی گئی۔ وہ تقریباً ہر ریلیز کے ساتھ بدل جاتے ہیں، اس لیے ان کے ساتھ شدت کے احکامات کے طور پر برتاؤ کریں۔
+> کوڈبیس کے ارد گرد اپنا راستہ تلاش کرنے کے لیے اس نقشے کا استعمال کریں، پھر سرشار دستاویزات کے لنکس کی پیروی کریں۔ فائل کی گنتی `git ls-files` سے آتی ہے اور تقریباً ہر ریلیز کے ساتھ بدل جاتی ہے۔ ان کے ساتھ شدت کے احکامات کے طور پر سلوک کریں۔
 
 ## اونچے درجے کا درخت
 
@@ -225,6 +225,8 @@ src/
 
 API راستے `Route → CORS → Zod validation → optional auth → policy → handler` کی پیروی کرتے ہیں؛ [ARCHITECTURE.md](ARCHITECTURE.md) اور [API_REFERENCE دیکھیں .md](../reference/API_REFERENCE.md).
 
+ریڈار اسکرینیں بطور ڈیفالٹ نظر آتی ہیں۔ ریڈار یا فری ٹائر اسکرین سے رضامندی کے بعد فیڈ کی مطابقت پذیری شروع ہوتی ہے۔ [ریڈار ایکٹیویشن](../frameworks/RADAR.md#flag-radar_enabled-default-off) دیکھیں۔
+
 ### `src/lib/` — سرور لائبریریاں
 
 تقریباً 90 ذیلی فولڈرز کے علاوہ تقریباً 90 اعلیٰ سطح کے ماڈیولز۔ اہم گروپس:
@@ -413,7 +415,7 @@ open-sse/
 
 ## `scripts/` — تعمیر، دروازے اور ٹولنگ
 
-تقریباً 435 ٹریک شدہ فائلیں۔ `AGENTS.md` کی طرف سے اجازت دی گئی ذیلی فولڈرز میں سے ایک میں نئے اسکرپٹس جاتے ہیں؛ ون آف کوڈ `scripts/ad-hoc/` میں جاتا ہے۔
+تقریباً 435 ٹریک شدہ فائلیں۔ `AGENTS.md` کی طرف سے اجازت دی گئی ذیلی فولڈرز میں سے ایک میں نئے اسکرپٹس جاتے ہیں۔ ون آف کوڈ `scripts/ad-hoc/` میں جاتا ہے۔
 
 ```
 scripts/
@@ -454,12 +456,13 @@ scripts/
 | اسکرپٹ                                                              | مقصد                                                                                               |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` رنر                                                                    |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js اسٹینڈ اسٹون بلڈ)                                                         |
+| `build/build-next-isolated.mjs`                                     | `npm run build` اور `npm run build:fast` میں مقامی انحصار کی جانچ کے بعد Next.js بناتا ہے۔         |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build` میں کامیاب ہونے کے بعد اسٹینڈ اکیلے کارکنوں کو بنڈل کرتا ہے۔               |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` جمع کرتا ہے۔                                                      |
 | `build/postinstall.mjs`                                             | npm `postinstall` ہک                                                                               |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                       |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md کو دوبارہ تخلیق کرتا ہے)                  |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` پیدا کرتا ہے)                            |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` پیدا کرتا ہے)                       |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (دستاویزات کے آئینہ)                                                            |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                          |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` ٹکڑوں کو `CHANGELOG.md` میں جوڑتا ہے۔                                               |

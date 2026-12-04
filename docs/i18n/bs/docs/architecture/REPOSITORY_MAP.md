@@ -4,9 +4,9 @@
 
 ---
 
-> **Gdje živi: svaki praćeni direktorij najvišeg nivoa i korijenski fajl, sa svrhom u jednom redu.** Posljednje ažurirano: 2026-11-13 (OmniRoute v3.8.54)
+> **Gdje živi: svaki praćeni direktorij najvišeg nivoa i korijenski fajl, sa svrhom u jednom redu.**
 >
-> Koristite ovu mapu da biste se snašli u bazi kodova, a zatim slijedite veze do namjenskih dokumenata. Broj datoteka mjeren je pomoću `git ls-files` na datum iznad. Oni se mijenjaju sa skoro svakim izdanjem, pa ih tretirajte kao redove veličine.
+> Koristite ovu mapu da se snađete u bazi kodova, a zatim slijedite veze do namjenskih dokumenata. Broj datoteka dolazi iz `git ls-files` i mijenja se sa skoro svakim izdanjem. Tretirajte ih kao redove veličine.
 
 ## Drvo najvišeg nivoa
 
@@ -36,7 +36,7 @@ OmniRoute/
 └── (root files — see below)
 ```
 
-Lokalne, generirane ili privatne staze (sve gitignorirane, nikad urezane, nisu dalje opisane):
+Lokalne, generirane ili privatne staze (svi gitignorisani, nikad urezani, nisu dalje opisani):
 
 ```
 node_modules/            # npm dependencies
@@ -221,9 +221,11 @@ src/
 | `app/(dashboard)/home/`                                             | Početni ekran i njegovi widgeti                                                                                                                                                                  |
 | `app/docs/`                                                         | Pregledač dokumenata koji prikazuje Fumadocs sekcije navedene u `source.config.ts`                                                                                                               |
 | `app/layout.tsx`, `page.tsx`, `manifest.ts`, `globals.css`          | Root izgled, root unos (preusmjeravanja), PWA manifest, globalni CSS                                                                                                                             |
-| `app/error.tsx`, `global-error.tsx`, `not-found.tsx`, `loading.tsx` | Granice grešaka i zamjenske greške                                                                                                                                                               |
+| `app/error.tsx`, `global-error.tsx`, `not-found.tsx`, `loading.tsx` | Granice grešaka i rezerve                                                                                                                                                                        |
 
 API rute prate `Route → CORS → Zod validation → optional auth → policy → handler`; vidi [ARCHITECTURE.md](ARCHITECTURE.md) i [API_REFERENCE.md](../reference/API_REFERENCE.md).
+
+Radarski ekrani su vidljivi prema zadanim postavkama. Sinhronizacija feedova počinje nakon pristanka na ekranu Radar ili Free Tiers. Pogledajte [Aktiviranje radara](../frameworks/RADAR.md#flag-radar_enabled-default-off).
 
 ### `src/lib/` — serverske biblioteke
 
@@ -273,12 +275,12 @@ Moduli najvišeg nivoa koje vrijedi znati:
 
 | Put                                                            | Svrha                                                                                                                                                     |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `domain/policyEngine.ts`                                       | Policy engine                                                                                                                                             |
+| `domain/policyEngine.ts`                                       | Motor politike                                                                                                                                            |
 | `domain/fallbackPolicy.ts`, `lockoutPolicy.ts`, `costRules.ts` | Rezervne odluke, politika zaključavanja, pravila troškova                                                                                                 |
-| `domain/quotaCache*.ts`, `quotaSnapshot*.ts`                   | Kvota keš memorije i postojanost snimka                                                                                                                   |
+| `domain/quotaCache*.ts`, `quotaSnapshot*.ts`                   | Kvota keš memorije i postojanost snimaka                                                                                                                  |
 | `domain/assessment/`                                           | Procjena modela (ocjenjivač, kategorizator, samoiscjelitelj)                                                                                              |
 | `server/authz/`                                                | Autorizacija cjevovoda i zaštita rute (`routeGuard.ts`) — vidi [AUTHZ_GUIDE.md](AUTHZ_GUIDE.md), [ROUTE_GUARD_TIERS.md](../security/ROUTE_GUARD_TIERS.md) |
-| `server/origin/`, `server/cors/`                               | Public/MCP/WS izvorna rezolucija i CORS — vidi [CORS.md](../security/CORS.md)                                                                             |
+| `server/origin/`, `server/cors/`                               | Public/MCP/WS origin rezolucija i CORS — vidi [CORS.md](../security/CORS.md)                                                                              |
 | `server/ws/`                                                   | Kontrolna tabla uživo WebSocket server                                                                                                                    |
 | `shared/components/`                                           | Komponente kontrolne table i adapteri preko `packages/ui-kit` — vidi [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                                                 |
 | `shared/constants/`                                            | Katalog provajdera (`providers.ts`), strategije usmjeravanja, CLI alati, mapa ikona, upstream header denylist,…                                           |
@@ -454,12 +456,13 @@ scripts/
 | Skripta                                                             | Svrha                                                                                        |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` trkač                                                            |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js samostalna verzija)                                                 |
+| `build/build-next-isolated.mjs`                                     | Gradi Next.js nakon izvorne provjere zavisnosti u `npm run build` i `npm run build:fast`     |
+| `build/colocate-standalone.mjs`                                     | Skuplja samostalne radnike nakon što Next.js uspije u `npm run build`                        |
 | `build/prepublish.ts`                                               | `npm run build:cli`: sastavlja npm `dist/`                                                   |
 | `build/postinstall.mjs`                                             | npm `postinstall` kuka                                                                       |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                 |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (regenerira PROVIDER_REFERENCE.md)                          |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (generira `src/app/docs/lib/openapi.generated.ts`)                           |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (generira `src/app/docs/lib/openapi.generated.ts`)                      |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (ogledala dokumenata)                                                     |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                    |
 | `release/aggregate-changelog.mjs`                                   | Preklapa `changelog.d/` fragmente u `CHANGELOG.md`                                           |

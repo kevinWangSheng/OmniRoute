@@ -4,9 +4,9 @@
 
 ---
 
-> **מה גר איפה: כל ספרייה ברמה העליונה וקובץ שורש במעקב, עם מטרה בשורה אחת.** עדכון אחרון: 2026-11-13 (OmniRoute v3.8.54)
+> **מה גר איפה: כל ספרייה ברמה העליונה וקובץ שורש במעקב, עם מטרה בשורה אחת.**
 >
-> השתמש במפה זו כדי להתמצא בבסיס הקוד, ולאחר מכן עקוב אחר הקישורים למסמכים הייעודיים. ספירת הקבצים נמדדה עם `git ls-files` בתאריך לעיל. הם משתנים כמעט בכל שחרור, אז התייחסו אליהם כסדרי גודל.
+> השתמש במפה זו כדי להתמצא בבסיס הקוד, ולאחר מכן עקוב אחר הקישורים למסמכים הייעודיים. ספירת הקבצים מגיעה מ- `git ls-files` ומשתנות כמעט בכל מהדורה. התייחס אליהם כסדרי גודל.
 
 ## עץ ברמה העליונה
 
@@ -224,6 +224,8 @@ src/
 | `app/error.tsx`, `global-error.tsx`, `not-found.tsx`, `loading.tsx` | גבולות שגיאה ונפילות                                                                                                                                   |
 
 מסלולי API עוקבים אחר `Route → CORS → Zod validation → optional auth → policy → handler`; ראה [ARCHITECTURE.md](ARCHITECTURE.md) ו- [API_REFERENCE.md](../reference/API_REFERENCE.md).
+
+מסכי הרדאר גלויים כברירת מחדל. סנכרון העדכון מתחיל לאחר הסכמה ממסך הרדאר או השכבות החינמיות. ראה [הפעלת מכ"ם](../frameworks/RADAR.md#flag-radar_enabled-default-off).
 
 ### ספריות שרת `src/lib/` —
 
@@ -454,12 +456,13 @@ scripts/
 | תַסרִיט                                                             | מַטָרָה                                                                                |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start`                                                            |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (בנייה עצמאית Next.js )                                                |
+| `build/build-next-isolated.mjs`                                     | בונה Next.js לאחר בדיקת התלות המקורית ב- `npm run build` ו- `npm run build:fast`       |
+| `build/colocate-standalone.mjs`                                     | מאגד עובדים עצמאיים לאחר Next.js מצליח ב- `npm run build`                              |
 | `build/prepublish.ts`                                               | `npm run build:cli`: מרכיב את ה-npm `dist/`                                            |
 | `build/postinstall.mjs`                                             | npm `postinstall` וו                                                                   |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                           |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (מחדש את PROVIDER_REFERENCE.md)                       |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (יוצר `src/app/docs/lib/openapi.generated.ts`)                         |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (יוצר `src/app/docs/lib/openapi.generated.ts`)                    |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (מראות מסמכים)                                                      |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                              |
 | `release/aggregate-changelog.mjs`                                   | מקפל שברי `changelog.d/` לתוך `CHANGELOG.md`                                           |

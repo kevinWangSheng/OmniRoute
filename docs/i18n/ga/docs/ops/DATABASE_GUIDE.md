@@ -214,7 +214,7 @@ Rialacha formáid an stampa ama (arna fhorfheidhmiú ag `npm run check:migration
 Nuair a bhíonn comhad ascnaimh ar bhrainse eisithe nó `main`, tá sé ar siúl cheana féin ar bhunachair sonraí homalog agus forbróra, ar shuiteálacha VPS agus sa sioncronú Enterprise. As sin amach:
 
 - **Ná scrios riamh é.** Chaillfeadh suiteálacha úra a scéimre fad is a choimeádann bunachair shonraí uasghrádaithe é.
-- **Ná athainmnigh riamh é.** Ní bheadh an leagan in `_omniroute_migrations` ag teacht le comhad a thuilleadh, agus mar sin reáchtálfadh gach bunachar sonraí a chuir i bhfeidhm é arís é. Ansin déanann SQL neamh-impire sonraí a dhúbailt nó stopann sé an tosaithe.
+- **Ná athainmnigh riamh é.** Ní bheadh an leagan in `_omniroute_migrations` ag teacht le comhad a thuilleadh, mar sin reáchtálfadh gach bunachar sonraí a chuir i bhfeidhm é arís é. Ansin déanann SQL neamh-impire sonraí a dhúbailt nó stopann sé an tosaithe.
 - **Scéimre difriúil uait?** Cruthaigh ascnamh nua le `npm run db:new-migration`.
 
 Níl an t-athainmniú sábháilte ach do chomhad nach bhfuil cumaiscthe fós, agus is é sin an cás a thagraíonn leideanna an gheata. Ní athraíonn clib scaoileadh rud ar bith anseo: foilsíonn gach brú chuig brainse `release/v*` an íomhá Docker `:next` agus ritheann sé ar homolog, suiteálann VPS agus an sioncronú Enterprise, agus mar sin tá ascnamh cumaisc ar siúl ar bhunachair shonraí iarbhír sula mbíonn aon chlib `vX.Y.Z` ann. Teipeann ar an geata gach bhaint de chomhad bonn, clib nó nach bhfuil.
@@ -266,7 +266,7 @@ Ná roghnaigh comhad `YYYYMMDDHHMMSS_` ná silín ná tabhair thar n-ais chuig b
 Ag am tosaithe, `migrationRunner.ts`:
 
 1. Cruthaíonn tábla `_omniroute_migrations` mura bhfuil sé ann
-2. Ceisteanna maidir le himscrúduithe a cuireadh i bhfeidhm cheana féin
+2. Ceisteanna maidir le himirce atá curtha i bhfeidhm cheana féin
 3. Cuirtear aon aistrithe nua i bhfeidhm in ord, gach ceann acu in idirbheart
 4. Taifeadtar gach ascnamh feidhmeach le stampa ama
 
@@ -307,9 +307,9 @@ CREATE TABLE IF NOT EXISTS proxy_registry (
 1. **Cruthaigh an comhad leis an gineadóir** : `npm run db:new-migration -- <description>` (mar shampla `npm run db:new-migration -- add combo priority`). Scríobhann sé `src/lib/db/migrations/<YYYYMMDDHHMMSS>_<description>.sql` leis an am UTC reatha agus ceanntásc nóta tráchta, bogtar ar aghaidh soicind amháin má ghlactar leis an stampa ama sin, agus ní fhorscríobhtar comhad riamh. Ná roghnaigh uimhir de láimh.
 2. **Bain úsáid DDL sábháilte** : `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN`
 3. **Sonraí aislíonta go cúramach** : bain úsáid as `UPDATE ... WHERE ...` chun na sraitheanna atá ann cheana a láimhseáil
-4. **Seiceáil ordú agus ainmniú** : `npm run test:migrations:fresh` (gach ascnamh ar bhunachar sonraí folamh) agus `npm run check:migration-numbering`
+4. **Seiceáil ordú agus ainmniú** : `npm run test:migrations:fresh` (gach ascnamh ar bhunachar sonraí folamh) agus `npm run check:migration-numbering`. Ritheann an duán réamh-tiomantas husky `check:migration-numbering` leis féin nuair a dhéanann an tiomnú comhad a chéimniú faoi `src/lib/db/migrations/`, mar sin ní theipeann ar ainm a roghnaíodh de láimh nó a cruthaíodh go dona (mar shampla `242_x.sql`) an tiomantas go háitiúil leis an teachtaireacht chéanna priontaí CI. Seiceálann an duán ainmneacha, dúbailt agus an tsraith reoite `001`–`241` amháin; tá an chomparáid leis an mbonn PR (imscrúduithe bainte, athainmnithe nó as-ord) fós ar siúl i CI
 5. **Tástáil ar chóip** : níor rith riamh ascnaimh neamhthástála ar tháirgeadh
-6. **Teastaíonn aistriú freisin ó thábla a chruthaítear ó chód** : má chruthaíonn modúl freisin an tábla leisciúil (`CREATE TABLE IF NOT EXISTS`, coinnithe mar chonair féin-leigheas), caithfidh imirce é a chruthú leis an DDL céanna . Seachas sin, críochnóidh suiteáil ghlan agus suiteáil uasghrádaithe le scéimeanna éagsúla, ag brath ar cé acu an raibh cosán an chóid sin ar siúl. Déanann `tests/unit/db/lazy-table-migration-guard.test.ts` scanadh `src/` agus `open-sse/` agus teipeann ar `CREATE` leisciúil gan ascnamh (#20557). Sampla: `src/lib/db/migrations/20261118120853_compression_run_telemetry.sql`.
+6. **Teastaíonn aistriú freisin ó thábla a chruthaítear ó chód** : má chruthaíonn modúl freisin an tábla leisciúil (`CREATE TABLE IF NOT EXISTS`, coinnithe mar chonair féin-leigheas), ní mór d'imirce é a chruthú leis an DDL céanna . Seachas sin, críochnóidh suiteáil ghlan agus suiteáil uasghrádaithe le scéimeanna éagsúla, ag brath ar cé acu an raibh cosán an chóid sin ar siúl. Déanann `tests/unit/db/lazy-table-migration-guard.test.ts` scanadh `src/` agus `open-sse/` agus teipeann ar `CREATE` leisciúil gan imirce (#20557). Sampla: `src/lib/db/migrations/20261118120853_compression_run_telemetry.sql`.
 
 Sampla:
 

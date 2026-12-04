@@ -236,19 +236,19 @@ Qo'llab-quvvatlaydi** 22 marshrutlash strategiyasi** (qarang: `src/shared/consta
 | `context-relay`     | Kontekstni maqsadlar bo'ylab tarqating                                                                           |
 | `fill-first`        | Keyingisiga o'tishdan oldin kvotani to'ldiring                                                                   |
 | `p2c`               | Ikki tanlovning kuchi                                                                                            |
-| `random`            | Yagona tasodifiy                                                                                                 |
-| `least-used`        | Eng so'nggi foydalanilganini tanlang                                                                             |
-| `cost-optimized`    | Eng arzon sog'lom maqsad birinchi                                                                                |
-| `reset-aware`       | Provayder oynalarini tiklashdan xabardor                                                                         |
-| `reset-window`      | Oynaga asoslangan marshrutlashni asl holatiga qaytaring                                                          |
+| `random`            | Har bir so'rov bo'yicha yangi aralash                                                                            |
+| `least-used`        | Eng kam soʻrov yozilgan birini tanlang                                                                           |
+| `cost-optimized`    | Katalogga kirish narxining eng pasti                                                                             |
+| `reset-aware`       | Qolgan kvota + qayta o'rnatish shoshilinch                                                                       |
+| `reset-window`      | Kvota oynasi birinchi bo'lib tezroq tiklanadi                                                                    |
 | `expiry-first`      | Kvota muddati tugaydigan hisobni avval foydalanilmagan holda sarflang                                            |
 | `headroom`          | Birinchi bo'lib qolgan kvotalar bo'sh joy                                                                        |
 | `quota-weighted`    | Tugagan hisoblarni o'tkazib yuboring, so'ngra parvoz paytida qolgan kvota ÷ bo'yicha chizib oling                |
-| `strict-random`     | Haqiqatan ham bir xil (sifatli vazn yo'q)                                                                        |
+| `strict-random`     | Aralashtirilgan pastki: har bir nishon takrorlashdan oldin bir marta                                             |
 | `auto`              | 16 faktorli balldan foydalaning (`autoCombo/`)                                                                   |
 | `lkgp`              | So'nggi ma'lum yaxshi provayder birinchi                                                                         |
-| `context-optimized` | Uzoq kontekstli so'rovlar uchun eng yaxshisi                                                                     |
-| `cache-optimized`   | Har bir qayta foydalanish mumkin bo'lgan so'rov prefiksini bir xil hisob qaydnomasiga mahkamlang (kesh-xitlar)   |
+| `context-optimized` | Avval ma'lum bo'lgan eng katta kontekst oynasi                                                                   |
+| `cache-optimized`   | Keshda tezkor prefiksni saqlashi mumkin bo'lgan hisobni afzal ko'ring                                            |
 | `fusion`            | Panelga parallel ravishda havola qiling, so'ngra sudya orqali sintez qiling (`fusion.ts`)                        |
 | `pipeline`          | Zanjir bosqichlari — har bir maqsadning chiqishi keyingisini ta'minlaydi                                         |
 | `jev`               | Ro'yxatdan o'tish: TypeSafe Jev qaysi reytingli yozuvlar bajarilganligini tan oladi; boshqa sizning buyurtmangiz |
@@ -315,12 +315,12 @@ Xizmatlar** yo'naltirilgan, bir maqsadli modullar** ishlovchilar tuzadigan. Katt
 ### Davlat
 
 - `signatureCache.ts` — so'rov imzosi bilan dedup
-- `volumeDetector.ts` — yukni yo'qotish
+- `volumeDetector.ts` — load shedding
 - `contextHandoff.ts` — sessiyasini ketma-ketlashtirish
 
 ### Siqish
 
-- `compression/` (pastki katalog) — to'liq siqish quvur liniyasi
+- `compression/` (subkatalog) — to'liq siqish quvur liniyasi
 - Dvigatellarni, qoidalar paketlarini, adapterlarni qamrab oluvchi 39 ta fayl
 
 ### Ko'nikmalar
@@ -329,11 +329,11 @@ Xizmatlar** yo'naltirilgan, bir maqsadli modullar** ishlovchilar tuzadigan. Katt
 
 ### Xotira
 
-- ( [MEMORY.md](./MEMORY.md) bilan qoplangan)
+- (covered in [MEMORY.md](./MEMORY.md))
 
 ---
 
-## Ijrochilar (150 modul)
+## Executors (150 modules)
 
 Har bir provayder uchun asosan bitta fayl. Ijrochi sinflari hammasi `BaseExecutor` kengaytiradi va farq qiladigan narsalarni bekor qiladi; boshqa modullar provayder uchun yordamchilardir (asbob sxemalari, fetch/TTS adapterlari, quirk ishlovchilar).
 
@@ -341,7 +341,7 @@ Har bir provayder uchun asosan bitta fayl. Ijrochi sinflari hammasi `BaseExecuto
 
 Provayderlar `getExecutor(providerId)` orqali hal qilinadi, bu konfiguratsiya qilingan ijrochini qaytaradi. OpenAI/Anthropic-compatible provayderlari `DefaultExecutor` (`executors/default.ts`) dan foydalanadilar. Provayderga xos xatti-harakatlar (asosiy URL, auth sarlavhalari, API versiyasi) `open-sse/config/providers/` da sozlangan, soʻrov tanasini oʻzgartirishlar esa `open-sse/translator/` da koʻrib chiqiladi.
 
-**Maxsus URL** provayder konfiguratsiyasi orqali o'rnatiladi:
+**Custom URL** provayder konfiguratsiyasi orqali o'rnatiladi:
 
 ```ts
 // Provider config in open-sse/config/providers/
@@ -351,9 +351,9 @@ export default {
 }
 ````
 
-**Shaxsiy autentifikatsiya** provayder registrining autentifikatsiya konfiguratsiyasi (API kaliti, OAuth, sarlavha profillari) orqali amalga oshiriladi.
+**Custom auth** provayder registrining autentifikatsiya konfiguratsiyasi (API kaliti, OAuth, sarlavha profillari) orqali amalga oshiriladi.
 
-**Maxsus so'rovning asosiy qismi** transformatsiyalar (masalan, `system` `messages` dan ajratuvchi Anthropic ) har bir provayder uchun `open-sse/translator/` da ro‘yxatga olinadi.
+**Custom request body** transformatsiyalar (masalan, `system` `messages` dan ajratuvchi Anthropic ) har bir provayder uchun `open-sse/translator/` da ro‘yxatga olinadi.
 
 ````
 
@@ -488,13 +488,13 @@ U quyidagilarni boshqaradi:
 
 `open-sse/config/` konfiguratsiya qatlamini saqlaydi:
 
-| Fayl                          | Maqsad                                             |
-| ----------------------------- | -------------------------------------------------- |
-| `providerRegistry.ts`         | 395 provayder katalogi bo'yicha chat-model reestri |
-| `providerModels.ts`           | Model taxalluslari, formatni xaritalash            |
-| `constants.ts`                | Vaqt tugashi, chegaralar, holat kodlari            |
-| `defaultThinkingSignature.ts` | Standart Claude fikrlash imzosi                    |
-| `modelStrip.ts` (xizmatlarda) | Har bir provayder uchun maydonni tozalash          |
+| Fayl                          | Maqsad                                              |
+| ----------------------------- | --------------------------------------------------- |
+| `providerRegistry.ts`         | 395 provayder katalogi bo'yicha chat-model registri |
+| `providerModels.ts`           | Model taxalluslari, formatni xaritalash             |
+| `constants.ts`                | Vaqt tugashi, chegaralar, holat kodlari             |
+| `defaultThinkingSignature.ts` | Standart Claude fikrlash imzosi                     |
+| `modelStrip.ts` (xizmatlarda) | Har bir provayder uchun maydonni tozalash           |
 
 ### Provayder reestri sxemasi
 

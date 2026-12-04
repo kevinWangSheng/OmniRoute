@@ -4,9 +4,9 @@
 
 ---
 
-> **Abin da ke rayuwa a inda: kowane babban fayil na babban matakin sa ido da tushen fayil, tare da manufar layi ɗaya.** An sabunta ta ƙarshe: 2026-11-13 (OmniRoute v3.8.54)
+> **Abin da ke rayuwa a inda: kowane babban fayil na babban matakin sa ido da tushen fayil, tare da manufar layi ɗaya.**
 >
-> Yi amfani da wannan taswirar don nemo hanyarku a kusa da codebase, sannan ku bi hanyoyin haɗin kai zuwa takaddun kwazo. An auna kididdigar fayil da `git ls-files` a ranar da ke sama. Suna canzawa tare da kusan kowane saki, don haka ɗaukar su azaman umarni na girma.
+> Yi amfani da wannan taswirar don nemo hanyarku a kusa da codebase, sannan ku bi hanyoyin haɗin kai zuwa takaddun kwazo. Lissafin fayil ya fito daga `git ls-files` kuma yana canzawa tare da kusan kowane saki. Ɗauke su azaman umarni na girma.
 
 ## Itace babba
 
@@ -225,6 +225,8 @@ src/
 
 hanyoyin API suna bin `Route → CORS → Zod validation → optional auth → policy → handler`; duba [ARCHITECTURE.md](ARCHITECTURE.md) da [API_REFERENCE.md](../reference/API_REFERENCE.md).
 
+Ana iya ganin allon Radar ta tsohuwa. Daidaita ciyarwa yana farawa bayan izini daga allon Radar ko Tiers Kyauta. Duba kunna [Radar](../frameworks/RADAR.md#flag-radar_enabled-default-off).
+
 ### dakunan karatu na uwar garken `src/lib/` —
 
 Kusan manyan manyan fayiloli 90 da kusan manyan manyan kayayyaki 90. Manyan kungiyoyi:
@@ -234,7 +236,7 @@ Kusan manyan manyan fayiloli 90 da kusan manyan manyan kayayyaki 90. Manyan kung
 | Database                     | `db/` — module modules, `migrations/`, `adapters/`, `repositories/`, `migrationRunner/`                             | [`src/lib/db/AGENTS.md`](../../src/lib/db/AGENTS.md), [DATABASE_GUIDE.md](../ops/DATABASE_GUIDE.md)                                            |
 | Amfani, ƙididdiga da ciyarwa | `usage/`, `quota/`, `spend/`                                                                                        | [QUOTA_SHARE.md](../routing/QUOTA_SHARE.md), [COST_TRACKING.md](../guides/COST_TRACKING.md)                                                    |
 | Masu bayarwa da samfuri      | `providers/`, `providerModels/`, `modelValidation/`, `catalog/`, `radar/`, `freeProxyProviders/`                    | [RADAR.md](../frameworks/RADAR.md), [MODEL-VALIDATION.md](../guides/MODEL-VALIDATION.md)                                                       |
-| OAuth and credentials        | `oauth/` (masu bayarwa/, ayyuka/, kayan aiki/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`            | `resolvePublicCred()` (doc na aiki, ba a yi aiki a bainar jama'a ba)                                                                           |
+| OAuth and credentials        | `oauth/` (masu bayarwa/, ayyuka/, kayan aiki/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`            | `resolvePublicCred()` (doctar mai aiki, ba a yi aiki da jama'a ba)                                                                             |
 | Tsaro da mulki               | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
 | Siffofin wakili              | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
 | Plugins da ayyuka            | `plugins/`, `services/` (masu shigar da sabis da mai kulawa)                                                        | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
@@ -244,19 +246,19 @@ Kusan manyan manyan fayiloli 90 da kusan manyan manyan kayayyaki 90. Manyan kung
 | Abun lura da fitarwa         | `monitoring/`, `logExport/`, `webhooks/`, `audit/`, `events/`                                                       | [LOG-EXPORT.md](../frameworks/LOG-EXPORT.md), [WEBHOOKS.md](../frameworks/WEBHOOKS.md)                                                         |
 | CLI da haɗin kai na IDE      | `cliTools/`, `cli-helper/`, `vscode/`, `inspector/`, `versionManager/`                                              | [CLI-TOOLS.md](../reference/CLI-TOOLS.md), [VSCODE-COPILOT.md](../guides/VSCODE-COPILOT.md)                                                    |
 | Tushen magana                | `localCorpus/`, `notion/`, `obsidian/`                                                                              | [LOCAL_CORPUS_CONTEXT.md](../frameworks/LOCAL_CORPUS_CONTEXT.md)                                                                               |
-| Wasu siffofi                 | `evals/`, `playground/`, `gamification/`, `telegram/`, `conductor/`, `batches/`, `deploy/`, `transfer/`, `sync/`, … | [EVALS.md](../frameworks/EVALS.md), [PLAYGROUND_STUDIO.md](../frameworks/PLAYGROUND_STUDIO.md)                                                 |
+| Sauran siffofi               | `evals/`, `playground/`, `gamification/`, `telegram/`, `conductor/`, `batches/`, `deploy/`, `transfer/`, `sync/`, … | [EVALS.md](../frameworks/EVALS.md), [PLAYGROUND_STUDIO.md](../frameworks/PLAYGROUND_STUDIO.md)                                                 |
 
 Manyan kayayyaki masu daraja da ya kamata a sani:
 
-| Fayil                                                          | Manufar                                                                |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Response caching da idempotency                                        |
-| `webhookDispatcher.ts`                                         | Isar da ƙugiya mai sa hannun HMA                                       |
-| `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Manajojin rami                                                         |
-| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Binciken bayanan bayanan lafiya da sabunta kewaye                      |
-| `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Sanitizers amsa yawo                                                   |
-| `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Tsari tsarin rayuwa                                                    |
-| `*.stub.ts`                                                    | Gine-ginen bayanan martaba da aka musanya su a cikin `next.config.mjs` |
+| Fayil                                                          | Manufar                                                                          |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Response caching da idempotency                                                  |
+| `webhookDispatcher.ts`                                         | Isar da ƙugiya mai sa hannun HMA                                                 |
+| `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Manajojin rami                                                                   |
+| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Binciken bayanan bayanan lafiya da sabunta kewaye                                |
+| `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Sanitizers amsa yawo                                                             |
+| `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Tsari tsarin rayuwa                                                              |
+| `*.stub.ts`                                                    | Gine-ginen bayanan martaba da aka musanya su da laƙabi a cikin `next.config.mjs` |
 
 ### `src/lib/db/` — database
 
@@ -454,24 +456,25 @@ Wuraren shigarwa da ake yawan amfani da su:
 | Rubutun                                                             | Manufar                                                                                              |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` mai gudu                                                                 |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js standalone gini)                                                            |
+| `build/build-next-isolated.mjs`                                     | Yana gina Next.js bayan rajistan dogaro na asali a cikin `npm run build` da `npm run build:fast`     |
+| `build/colocate-standalone.mjs`                                     | Haɗa ma'aikata na tsaye bayan Next.js ta yi nasara a `npm run build`                                 |
 | `build/prepublish.ts`                                               | `npm run build:cli`: tara npm `dist/`                                                                |
 | `build/postinstall.mjs`                                             | npm `postinstall`                                                                                    |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                         |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (yana sabunta PROVIDER_REFERENCE.md)                                |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (yana haifar da `src/app/docs/lib/openapi.generated.ts`)                             |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (yana haifar da `src/app/docs/lib/openapi.generated.ts`)                        |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (docs mirrors)                                                                    |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                            |
 | `release/aggregate-changelog.mjs`                                   | Ninke guntun `changelog.d/` zuwa `CHANGELOG.md`                                                      |
 | `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (doc daidaito kofa)                                                  |
-| `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (toshe tushen hanyoyin `_*` )                                      |
+| `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (toshe hanyoyin tushen `_*` )                                      |
 | `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` (madaidaicin ratchet da `config/quality/`)                                 |
 | `dev/run-playwright-tests.mjs`                                      | `npm run test:e2e`                                                                                   |
 | `dev/run-protocol-clients-tests.mjs`, `dev/run-ecosystem-tests.mjs` | `npm run test:protocols:e2e`, `npm run test:ecosystem`                                               |
 | `dev/new-worktree.sh`                                               | Yana ƙirƙira keɓantaccen itacen ci gaba — duba [WORKTREE_ISOLATION.md](../ops/WORKTREE_ISOLATION.md) |
 | `dev/sync-ui-kit.sh`                                                | Yana daidaita `packages/ui-kit/src` zuwa ƙaddamarwa na sama                                          |
 
-Ƙofar kaya da manufofin: [QUALITY_GATES.md](QUALITY_GATES.md).
+Ƙofar kaya da manufofi: [QUALITY_GATES.md](QUALITY_GATES.md).
 
 ## `config/` — mai sigar tsari da yanayin kofa
 
